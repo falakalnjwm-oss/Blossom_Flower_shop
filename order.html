@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Blossom - Order</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="order-page">
+
+    <header class="header">
+        <h1 id="logo">Blossom</h1>
+
+        <nav class="navbar">
+            <a class="nav-link" href="index.html">Home</a>
+            <a class="nav-link" href="flowers.php">Flowers</a>
+            <a class="nav-link" href="account.php">Account</a>
+            <a class="nav-link" href="order.php">Order</a>
+            <a class="nav-link" href="about.html">About</a>
+        </nav>
+    </header>
+
+    <section id="order-section" class="section">
+        <h2 class="section-title">Place Your Order</h2>
+
+        <form id="order-form" class="form-box">
+            <label class="form-label" for="customer-name">Name:</label><br>
+            <input class="input-field" type="text" id="customer-name" name="customer-name">
+            <br>
+            <span class="error" id="name-error"></span>
+            <br><br>
+
+            <label class="form-label" for="customer-email">Email:</label><br>
+            <input class="input-field" type="email" id="customer-email" name="customer-email" required>
+            <br><br>
+
+            <label class="form-label" for="flower">Select Flower:</label><br>
+            <select class="input-field" id="flower" name="flower">
+                <option>Rose</option>
+                <option>Tulip</option>
+                <option>Lily</option>
+                <option>Orchid</option>
+                <option>Carnation</option>
+                <option>Sunflower</option>
+                <option>Romantic Rose Bouquet</option>
+                <option>Spring Tulip Bouquet</option>
+                <option>Elegant White Bouquet</option>
+                <option>Blossom Signature Bouquet</option>
+            </select>
+            <br><br>
+
+            <label class="form-label" for="quantity">Quantity:</label><br>
+            <input class="input-field" type="number" id="quantity" name="quantity" min="1" max="100" step="1" value="1">
+            <br>
+            <span class="error" id="quantity-error"></span>
+            <br><br>
+
+            <p id="price-details"></p>
+
+            <input class="button" type="button" id="add-button" value="Add to Order">
+
+            <h3>Your Order</h3>
+            <div id="order-items"></div>
+            <span class="error" id="items-error"></span>
+            <p id="order-total">Order Total: 0 SAR</p>
+
+            <label class="form-label" for="address">Address:</label><br>
+            <textarea class="input-field" id="address" name="address"></textarea>
+            <br>
+            <span class="error" id="address-error"></span>
+            <br><br>
+
+            <input class="button" type="submit" value="Submit Order">
+            <p id="order-message"></p>
+        </form>
+    </section>
+
+    <footer class="footer">
+        <p>Contact: <a class="footer-link" href="mailto:blossom@gmail.com">blossom@gmail.com</a></p>
+        <p>© 2026 Blossom Flower Shop</p>
+    </footer>
+
+    <script>
+        var orderForm = document.getElementById("order-form");
+        var customerName = document.getElementById("customer-name");
+        var flower = document.getElementById("flower");
+        var quantity = document.getElementById("quantity");
+        var address = document.getElementById("address");
+
+        var priceDetails = document.getElementById("price-details");
+        var addButton = document.getElementById("add-button");
+        var orderItems = document.getElementById("order-items");
+        var orderTotal = document.getElementById("order-total");
+
+        var nameError = document.getElementById("name-error");
+        var quantityError = document.getElementById("quantity-error");
+        var itemsError = document.getElementById("items-error");
+        var addressError = document.getElementById("address-error");
+        var orderMessage = document.getElementById("order-message");
+
+        var flowerNames = [
+            "Rose", "Tulip", "Lily", "Orchid", "Carnation", "Sunflower",
+            "Romantic Rose Bouquet", "Spring Tulip Bouquet",
+            "Elegant White Bouquet", "Blossom Signature Bouquet"
+        ];
+
+        var flowerPrices = [15, 20, 25, 30, 20, 20, 120, 150, 180, 200];
+
+        var total = 0;
+        var itemCount = 0;
+
+        function checkQuantity() {
+            var amount = quantity.value;
+
+            if (amount == "" || amount < 1 || amount > 100 || amount % 1 != 0) {
+                quantityError.textContent = "Please enter a whole number from 1 to 100.";
+                return false;
+            }
+
+            quantityError.textContent = "";
+            return true;
+        }
+
+        function showPrice() {
+            if (checkQuantity()) {
+                var selectedFlower = flower.selectedIndex;
+                var price = flowerPrices[selectedFlower];
+                var amount = quantity.value;
+                var itemPrice = price * amount;
+
+                priceDetails.textContent =
+                    "Price: " + price + " SAR × " + amount + " = " + itemPrice + " SAR";
+            } else {
+                priceDetails.textContent = "";
+            }
+        }
+
+        flower.addEventListener("change", function () {
+            showPrice();
+        });
+
+        quantity.addEventListener("input", function () {
+            showPrice();
+        });
+
+        addButton.addEventListener("click", function () {
+            orderMessage.textContent = "";
+
+            if (checkQuantity()) {
+                var selectedFlower = flower.selectedIndex;
+                var flowerName = flowerNames[selectedFlower];
+                var price = flowerPrices[selectedFlower];
+                var amount = quantity.value;
+                var itemPrice = price * amount;
+
+                var itemRow = document.createElement("p");
+                var itemText = document.createElement("span");
+                var removeButton = document.createElement("button");
+
+                itemText.textContent = flowerName + " × " + amount + " = " + itemPrice + " SAR ";
+                removeButton.type = "button";
+                removeButton.textContent = "Remove";
+
+                itemRow.appendChild(itemText);
+                itemRow.appendChild(removeButton);
+                orderItems.appendChild(itemRow);
+
+                total = total + itemPrice;
+                itemCount = itemCount + 1;
+                orderTotal.textContent = "Order Total: " + total + " SAR";
+                itemsError.textContent = "";
+
+                removeButton.addEventListener("click", function () {
+                    orderItems.removeChild(itemRow);
+                    total = total - itemPrice;
+                    itemCount = itemCount - 1;
+                    orderTotal.textContent = "Order Total: " + total + " SAR";
+                    orderMessage.textContent = "";
+                });
+            }
+        });
+
+        orderForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            var valid = true;
+
+            nameError.textContent = "";
+            itemsError.textContent = "";
+            addressError.textContent = "";
+            orderMessage.textContent = "";
+
+            if (customerName.value.trim() == "") {
+                nameError.textContent = "Please enter your name.";
+                valid = false;
+            }
+
+            if (itemCount == 0) {
+                itemsError.textContent = "Please add at least one flower to your order.";
+                valid = false;
+            }
+
+            if (address.value.trim() == "") {
+                addressError.textContent = "Please enter your address.";
+                valid = false;
+            }
+
+            if (checkQuantity() == false) {
+                valid = false;
+            }
+
+            if (valid) {
+                orderMessage.textContent =
+                    "Your order details are valid. Order total: " + total + " SAR.";
+            }
+        });
+
+        showPrice();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Blossom - Create Account</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="register-page">
+
+    <header class="header">
+        <h1 id="logo">Blossom</h1>
+
+        <nav class="navbar">
+            <a class="nav-link" href="index.html">Home</a>
+            <a class="nav-link" href="flowers.php">Flowers</a>
+            <a class="nav-link" href="account.php">Account</a>
+            <a class="nav-link" href="order.php">Order</a>
+            <a class="nav-link" href="about.html">About</a>
+        </nav>
+    </header>
+
+    <section id="create-account" class="section">
+        <h2 class="section-title">Create Account</h2>
+
+        <form id="register-form" class="form-box">
+            <label class="form-label" for="fullname">Full Name:</label><br>
+            <input class="input-field" type="text" id="fullname" name="fullname">
+            <br>
+            <span class="error" id="name-error"></span>
+            <br><br>
+
+            <label class="form-label" for="email">Email:</label><br>
+            <input class="input-field" type="email" id="email" name="email" required>
+            <br><br>
+
+            <label class="form-label" for="phone">Phone Number:</label><br>
+            <input class="input-field" type="text" id="phone" name="phone">
+            <br>
+            <span class="error" id="phone-error"></span>
+            <br><br>
+
+            <label class="form-label" for="password">Password:</label><br>
+            <input class="input-field" type="password" id="password" name="password">
+            <br>
+            <span class="error" id="password-error"></span>
+            <br>
+
+            <input type="checkbox" id="show-register-password">
+            <label for="show-register-password">Show Password</label>
+            <br><br>
+
+            <input class="button" type="submit" value="Create Account">
+            <p id="register-message"></p>
+
+            <p>Already have an account? <a href="account.php">Login</a></p>
+        </form>
+    </section>
+
+    <footer class="footer">
+        <p>Contact: <a class="footer-link" href="mailto:blossom@gmail.com">blossom@gmail.com</a></p>
+        <p>© 2026 Blossom Flower Shop</p>
+    </footer>
+
+    <script>
+        var registerForm = document.getElementById("register-form");
+        var fullName = document.getElementById("fullname");
+        var phone = document.getElementById("phone");
+        var password = document.getElementById("password");
+
+        var nameError = document.getElementById("name-error");
+        var phoneError = document.getElementById("phone-error");
+        var passwordError = document.getElementById("password-error");
+        var registerMessage = document.getElementById("register-message");
+
+        var showRegisterPassword = document.getElementById("show-register-password");
+
+        showRegisterPassword.addEventListener("change", function () {
+            if (showRegisterPassword.checked) {
+                password.type = "text";
+            } else {
+                password.type = "password";
+            }
+        });
+
+        registerForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            var valid = true;
+            var phoneValue = phone.value.trim();
+
+            nameError.textContent = "";
+            phoneError.textContent = "";
+            passwordError.textContent = "";
+            registerMessage.textContent = "";
+
+            if (fullName.value.trim() == "") {
+                nameError.textContent = "Please enter your full name.";
+                valid = false;
+            }
+
+            if (phoneValue == "") {
+                phoneError.textContent = "Please enter your phone number.";
+                valid = false;
+            } else if (phoneValue.length != 10 || phoneValue[0] != "0" || phoneValue[1] != "5") {
+                phoneError.textContent = "Enter a 10-digit Saudi mobile number starting with 05.";
+                valid = false;
+            } else {
+                for (var i = 0; i < phoneValue.length; i++) {
+                    if (phoneValue[i] < "0" || phoneValue[i] > "9") {
+                        phoneError.textContent = "Please use digits only for the phone number.";
+                        valid = false;
+                        break;
+                    }
+                }
+            }
+
+            if (password.value.trim() == "") {
+                passwordError.textContent = "Please enter a password.";
+                valid = false;
+            }
+
+            if (valid) {
+                registerMessage.textContent =
+                    "Your details are valid. Account creation will be available later.";
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Blossom - Flowers</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="flowers-page">
+
+    <header class="header">
+        <h1 id="logo">Blossom</h1>
+
+        <nav class="navbar">
+            <a class="nav-link" href="index.html">Home</a>
+            <a class="nav-link" href="flowers.php">Flowers</a>
+            <a class="nav-link" href="account.php">Account</a>
+            <a class="nav-link" href="order.php">Order</a>
+            <a class="nav-link" href="about.html">About</a>
+        </nav>
+    </header>
+
+    <section class="section">
+        <label for="flower-search">Search:</label>
+        <input class="input-field" type="text" id="flower-search" placeholder="Search for a flower">
+
+        <br><br>
+
+        <label for="flower-filter">Show:</label>
+        <select id="flower-filter">
+            <option value="all">All Flowers</option>
+            <option value="single">Single Flowers</option>
+            <option value="bouquets">Flower Bouquets</option>
+        </select>
+    </section>
+
+    <section id="single-flowers" class="section">
+        <h2 class="section-title">Single Flowers</h2>
+
+        <table class="flower-table" border="1">
+            <tr>
+                <th>Image</th>
+                <th>Flower</th>
+                <th>Description</th>
+                <th>Price</th>
+            </tr>
+            <tr>
+                <td><img class="flower-image" src="img/rose.png" alt="Rose"></td>
+                <td>Rose</td>
+                <td>Beautiful romantic flower</td>
+                <td>15 SAR</td>
+            </tr>
+            <tr>
+                <td><img class="flower-image" src="img/tulip.png" alt="Tulip"></td>
+                <td>Tulip</td>
+                <td>Colorful elegant flower</td>
+                <td>20 SAR</td>
+            </tr>
+            <tr>
+                <td><img class="flower-image" src="img/lily.png" alt="Lily"></td>
+                <td>Lily</td>
+                <td>Fresh white flower</td>
+                <td>25 SAR</td>
+            </tr>
+            <tr>
+                <td><img class="flower-image" src="img/orchid.png" alt="Orchid"></td>
+                <td>Orchid</td>
+                <td>Luxury flower</td>
+                <td>30 SAR</td>
+            </tr>
+            <tr>
+                <td><img class="flower-image" src="img/carnation.png" alt="Carnation"></td>
+                <td>Carnation</td>
+                <td>Soft beautiful flower</td>
+                <td>20 SAR</td>
+            </tr>
+            <tr>
+                <td><img class="flower-image" src="img/sunflower.png" alt="Sunflower"></td>
+                <td>Sunflower</td>
+                <td>Bright summer flower</td>
+                <td>20 SAR</td>
+            </tr>
+        </table>
+    </section>
+
+    <section id="bouquets" class="section">
+        <h2 class="section-title">Flower Bouquets</h2>
+
+        <table class="flower-table" border="1">
+            <tr>
+                <th>Image</th>
+                <th>Bouquet</th>
+                <th>Description</th>
+                <th>Price</th>
+            </tr>
+            <tr>
+                <td><img class="flower-image" src="img/roses.png" alt="Rose Bouquet"></td>
+                <td>Romantic Rose Bouquet</td>
+                <td>Beautiful romantic rose bouquet</td>
+                <td>120 SAR</td>
+            </tr>
+            <tr>
+                <td><img class="flower-image" src="img/Tulips.png" alt="Tulip Bouquet"></td>
+                <td>Spring Tulip Bouquet</td>
+                <td>Colorful tulips with white flowers</td>
+                <td>150 SAR</td>
+            </tr>
+            <tr>
+                <td><img class="flower-image" src="img/2F.PNG" alt="White Bouquet"></td>
+                <td>Elegant White Bouquet</td>
+                <td>White roses and lilies</td>
+                <td>180 SAR</td>
+            </tr>
+            <tr>
+                <td><img class="flower-image" src="img/Mix.PNG" alt="Signature Bouquet"></td>
+                <td>Blossom Signature Bouquet</td>
+                <td>Premium mixed flowers</td>
+                <td>200 SAR</td>
+            </tr>
+        </table>
+    </section>
+
+    <footer class="footer">
+        <p>© 2026 Blossom Flower Shop</p>
+    </footer>
+
+    <script>
+        var flowerSearch = document.getElementById("flower-search");
+        var flowerFilter = document.getElementById("flower-filter");
+        var singleFlowers = document.getElementById("single-flowers");
+        var bouquets = document.getElementById("bouquets");
+
+        var singleRows = singleFlowers.querySelectorAll("tr");
+        var bouquetRows = bouquets.querySelectorAll("tr");
+
+        function filterFlowers() {
+            var searchText = flowerSearch.value.toLowerCase();
+            var selectedFilter = flowerFilter.value;
+
+            if (selectedFilter == "single") {
+                singleFlowers.style.display = "block";
+                bouquets.style.display = "none";
+            } else if (selectedFilter == "bouquets") {
+                singleFlowers.style.display = "none";
+                bouquets.style.display = "block";
+            } else {
+                singleFlowers.style.display = "block";
+                bouquets.style.display = "block";
+            }
+
+            for (var i = 1; i < singleRows.length; i++) {
+                var singleName = singleRows[i].getElementsByTagName("td")[1].textContent;
+                singleName = singleName.toLowerCase();
+
+                if (singleName.indexOf(searchText) != -1) {
+                    singleRows[i].style.display = "";
+                } else {
+                    singleRows[i].style.display = "none";
+                }
+            }
+
+            for (var j = 1; j < bouquetRows.length; j++) {
+                var bouquetName = bouquetRows[j].getElementsByTagName("td")[1].textContent;
+                bouquetName = bouquetName.toLowerCase();
+
+                if (bouquetName.indexOf(searchText) != -1) {
+                    bouquetRows[j].style.display = "";
+                } else {
+                    bouquetRows[j].style.display = "none";
+                }
+            }
+        }
+
+        flowerSearch.addEventListener("input", function () {
+            filterFlowers();
+        });
+
+        flowerFilter.addEventListener("change", function () {
+            filterFlowers();
+        });
+    </script>
+
+</body>
+</html>

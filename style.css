@@ -1,0 +1,128 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fff8f8;
+    color: #4f6b55;
+}
+
+.header {
+    background-color: #9caf88;
+    padding: 10px;
+}
+
+#logo {
+    color: #d97b8a;
+    text-align: left;
+}
+
+.navbar {
+    text-align: right;
+}
+
+.nav-link {
+    color: #4f6b55;
+    font-size: 18px;
+    text-decoration: none;
+    margin: 10px;
+    display: inline;
+}
+
+/* Home page */
+
+#hero-section {
+    text-align: right;
+}
+
+.hero-image {
+    width: 100%;
+    height: auto;
+}
+
+/* Buttons */
+
+.button {
+    color: white;
+    background-color: #d97b8a;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+    margin: 10px;
+}
+
+/* Sections */
+
+.section {
+    text-align: center;
+}
+
+.section-title {
+    color: #d97b8a;
+    font-size: 26px;
+}
+
+/* Features */
+
+.feature-box {
+    text-align: center;
+}
+
+.feature-box h3 {
+    color: #7a9e7e;
+    font-size: 20px;
+}
+
+/* Flowers page */
+
+.flower-table {
+    text-align: center;
+    margin: auto;
+}
+
+.flower-image {
+    width: 70px;
+    height: 70px;
+}
+
+/* Forms */
+
+.form-box {
+    text-align: center;
+}
+
+.input-field {
+    font-size: 16px;
+}
+
+/* Messages */
+
+.error {
+    color: red;
+    font-size: 14px;
+}
+
+#register-message,
+#login-message,
+#order-message {
+    color: #4f6b55;
+    font-weight: bold;
+}
+
+#order-total {
+    font-weight: bold;
+}
+
+/* Footer */
+
+.footer {
+    background-color: #9caf88;
+    text-align: center;
+    padding: 30px;
+}
+
+.footer p {
+    display: inline;
+    margin: 20px;
+}
+
+.footer-link {
+    color: #d97b8a;
+}
