@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- مضيف: 127.0.0.1
--- وقت الجيل: 11 ديسمبر 2026 الساعة 16:16
+-- وقت الجيل: 11 ديسمبر 2026 الساعة 17:34
 -- إصدار الخادم: 10.11.19-MariaDB
 -- نسخة PHP: 8.5.13
 
@@ -76,8 +76,8 @@ CREATE TABLE `order_items` (
 --
 
 INSERT INTO `order_items` (`id`, `order_id`, `product_id`, `product_name`, `quantity`, `unit_price`, `item_total`) VALUES
-(1, 1, 9, 'Elegant White Bouquet', 1, 180.00, 180.00),
-(2, 1, 1, 'Rose', 2, 15.00, 30.00),
+(1, 1, NULL, 'Elegant White Bouquet', 1, 180.00, 180.00),
+(2, 1, NULL, 'Rose', 2, 15.00, 30.00),
 (3, 10, 11, 'Red Rose', 2, 15.00, 30.00),
 (4, 11, 12, 'White Lily', 1, 20.00, 20.00),
 (5, 4, 13, 'Sunflower', 2, 12.00, 24.00),
@@ -111,16 +111,6 @@ CREATE TABLE `products` (
 --
 
 INSERT INTO `products` (`id`, `name`, `description`, `category`, `price`, `image_path`, `stock`, `created_at`) VALUES
-(1, 'Rose', 'Beautiful romantic flower', 'Single Flower', 15.00, 'img/rose.png', 98, '2026-12-11 11:35:22'),
-(2, 'Tulip', 'Colorful elegant flower', 'Single Flower', 20.00, 'img/tulip.png', 100, '2026-12-11 11:35:22'),
-(3, 'Lily', 'Fresh white flower', 'Single Flower', 25.00, 'img/lily.png', 100, '2026-12-11 11:35:22'),
-(4, 'Orchid', 'Luxury flower', 'Single Flower', 30.00, 'img/orchid.png', 100, '2026-12-11 11:35:22'),
-(5, 'Carnation', 'Soft beautiful flower', 'Single Flower', 20.00, 'img/carnation.png', 100, '2026-12-11 11:35:22'),
-(6, 'Sunflower', 'Bright summer flower', 'Single Flower', 20.00, 'img/sunflower.png', 100, '2026-12-11 11:35:22'),
-(7, 'Romantic Rose Bouquet', 'Beautiful romantic rose bouquet', 'Bouquet', 120.00, 'img/roses.png', 50, '2026-12-11 11:35:22'),
-(8, 'Spring Tulip Bouquet', 'Colorful tulips with white flowers', 'Bouquet', 150.00, 'img/Tulips.png', 50, '2026-12-11 11:35:22'),
-(9, 'Elegant White Bouquet', 'White roses and lilies', 'Bouquet', 180.00, 'img/2F.PNG', 49, '2026-12-11 11:35:22'),
-(10, 'Blossom Signature Bouquet', 'Premium mixed flowers', 'Bouquet', 200.00, 'img/Mix.PNG', 50, '2026-12-11 11:35:22'),
 (11, 'Red Rose', 'Beautiful red rose.', 'Single Flower', 15.00, 'img/rose.png', 100, '2026-12-11 15:16:30'),
 (12, 'White Lily', 'Elegant white lily.', 'Single Flower', 20.00, 'img/lily.png', 100, '2026-12-11 15:16:30'),
 (13, 'Sunflower', 'Bright yellow sunflower.', 'Single Flower', 12.00, 'img/sunflower.png', 100, '2026-12-11 15:16:30'),
